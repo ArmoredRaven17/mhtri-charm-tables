@@ -6,7 +6,7 @@ below are not covered by that licence.
 ## Game IP
 
 **Monster Hunter Tri** and all related names, items, monsters, icons and data are trademarks and
-© Capcom Co., Ltd. This project is an **unofficial fan-made tool** about the game's charm tables.
+© Capcom Co., Ltd. This project is an **unofficial fan-made tool** about the game's charms.
 It is not affiliated with, endorsed by, or sponsored by Capcom.
 
 ## Game data and icons

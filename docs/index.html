@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>MH Tri Charm Tables</title>
 <link rel="icon" href="assets/MonsterIcons/MHTri-Question_Mark_Icon.png">
-<!-- Bump ?v= on any styles/data/engine/save/app change so browsers fetch fresh copies (no hard-refresh needed) -->
-<link rel="stylesheet" href="styles.css?v=2">
+<!-- Bump ?v= on any styles/data/engine/app change so browsers fetch fresh copies (no hard-refresh needed) -->
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -21,28 +21,9 @@
 
   <main class="layout">
     <aside class="sidebar">
-      <section id="savePanel" class="panel" data-open="true">
-        <button class="panel-head">Your Save <span class="chev">&#9662;</span></button>
-        <div class="panel-body">
-          <button id="openSaveBtn" class="btn tiny">Open Save File</button>
-          <input type="file" id="saveFile" hidden>
-          <p id="saveErr" class="err hidden"></p>
-          <div id="saveInfo" class="save-info hidden">
-            <div class="save-now"><span id="saveBadge" class="badge"></span><span id="saveName"></span></div>
-            <p id="saveNote" class="hint"></p>
-            <p id="saveWarn" class="err hidden"></p>
-            <label class="field">Hunter<select id="saveHunter"></select></label>
-            <label class="field">Table<select id="saveTable"></select></label>
-            <button id="saveDownload" class="btn tiny">Download Changed Save</button>
-            <p id="saveDone" class="hint hidden"></p>
-          </div>
-        </div>
-      </section>
-
       <section id="browsePanel" class="panel" data-open="true">
         <button class="panel-head">Filters <span class="chev">&#9662;</span></button>
         <div class="panel-body">
-          <label class="field">Table<select id="fTable"></select></label>
           <label class="field">Charm<select id="fCharm"></select></label>
           <div class="field">Has skill
             <div class="field-pair">
@@ -69,11 +50,10 @@
 
     <section id="content" class="content">
       <div id="modeBrowse" class="page">
-        <div id="tableStrip" class="table-strip" aria-label="Tables that can roll a talisman matching the filters"></div>
-        <div class="card" id="tableCard"></div>
+        <div class="card" id="summaryCard"></div>
         <div class="list-head"><span id="listCount"></span></div>
         <table class="tal-table">
-          <thead><tr><th>Talisman</th><th>Skill 1</th><th>Skill 2</th><th>Slots</th><th class="col-from">From</th><th>Tables</th></tr></thead>
+          <thead><tr><th>Talisman</th><th>Skill 1</th><th>Skill 2</th><th>Slots</th><th>From</th></tr></thead>
           <tbody id="talBody"></tbody>
         </table>
         <button id="moreBtn" class="btn more hidden">Show More</button>
@@ -87,14 +67,8 @@
 <div id="helpModal" class="modal hidden">
   <div class="modal-card">
     <h2>How to use it</h2>
-    <p>Every hunter is stuck on one of 17 <strong>charm tables</strong>.</p>
-    <p>Five tables are <strong>cursed</strong> (T11, T12, T15, T16, T17): they can only give 51&ndash;190 talismans per
-      charm, against about 2,100&ndash;3,950 on the others.</p>
-    <p>Pick a table to see every talisman it can give, or <strong>All tables</strong> to see every talisman in the game.</p>
-    <p>Tables stay lit for the tables that can roll a talisman matching your filters.</p>
-    <p><strong>Your Save:</strong></p>
-    <p>You can upload your save, if you use an emulator or have a modded console, to check your table.</p>
-    <p>You can also edit the table if desired.</p>
+    <p>This lists every talisman a Mystery, Shining or Timeworn Charm can turn into.</p>
+    <p>Narrow it down by charm, skill, points and slots. <strong>Best rolls only</strong> keeps just the top versions.</p>
     <p><strong>How a charm is rolled:</strong></p>
     <p>When a charm is rolled, a template is selected.</p>
     <p>Templates determine the skills, points and possible slots.</p>
@@ -107,18 +81,6 @@
   </div>
 </div>
 
-<!-- Move to a cursed table confirmation -->
-<div id="cursedModal" class="modal hidden">
-  <div class="modal-card narrow">
-    <h2>Move to a cursed table?</h2>
-    <p id="cursedText"></p>
-    <div class="row end gap">
-      <button id="cursedCancel" class="btn">Cancel</button>
-      <button id="cursedOk" class="btn accent">Move Anyway</button>
-    </div>
-  </div>
-</div>
-
 <!-- About dialog -->
 <div id="aboutModal" class="modal hidden">
   <div class="modal-card">
@@ -127,8 +89,8 @@
       endorsed by, or supported by Capcom.</p>
     <hr class="modal-divider">
     <p><strong>Where the lists come from.</strong> The charm templates, skill pools, slot odds and talisman names were
-      read from the game's own code (US disc). The app then rolls every charm from every spot on every table, exactly
-      as the game does.</p>
+      read from the game's own code (US disc). The app then rolls every charm from every value the game's random
+      number generator can reach, exactly as the game does.</p>
     <hr class="modal-divider">
     <p class="muted">Monster Hunter Tri and all of its names are &copy; CAPCOM CO., LTD. Nothing from the game is
       redistributed beyond the skill, charm and talisman names shown and the monster icons, which are Monster Hunter
@@ -148,8 +110,7 @@
 </div>
 
 <script src="data.js?v=1"></script>
-<script src="engine.js?v=1"></script>
-<script src="save.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="engine.js?v=2"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
