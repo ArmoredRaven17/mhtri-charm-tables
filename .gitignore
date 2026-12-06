@@ -1,0 +1,16 @@
+*.log
+Thumbs.db
+.DS_Store
+__pycache__/
+
+# Game dumps / extracted game files and saves — never redistribute these. Keep the extract outside
+# the repo; only the generated docs/data.js and the icons under docs/assets/ are committed.
+*.wbfs
+*.iso
+*.rvz
+*.wia
+*.dol
+*.rso
+*.sel
+*.bin
+data0[0-5]

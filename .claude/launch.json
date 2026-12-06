@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mhtri-charm-tables",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5588",
+        "--directory",
+        "docs"
+      ],
+      "port": 5588
+    }
+  ]
+}
